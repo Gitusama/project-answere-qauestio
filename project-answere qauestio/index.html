@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>HTML FAQ Chat</title>
+  <link rel="icon" href="copy.png">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: #2c3e50;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin: 30px 0 10px;
+      color: #2c3e50;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    #chat {
+      background-color: #fff;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      padding: 20px;
+      height: 300px;
+      overflow-y: auto;
+      overflow-x: auto;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    #chat p {
+      margin: 10px 0;
+    }
+
+    #chat strong {
+      color: #2980b9;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    #userInput {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    #userInput:focus {
+      border-color: #3498db;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    footer .links {
+      margin-bottom: 10px;
+    }
+
+    footer .links a {
+      color: #ddd;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer .links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .input-group {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="logo">AI WRITTING BOARD</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>AI Writing Board</h2>
+
+    <div id="chat"></div>
+
+    <div class="input-group">
+      <input type="text" id="userInput" placeholder="Ask an HTML question..." />
+      <button id="askBtn" onclick="askQuestion()">Ask</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="links">
+      <a href="#">Privacy Policy</a> |
+      <a href="#">Terms of Use</a> |
+      <a href="#">Support</a>
+    </div>
+    <p>&copy; 2025 AI FAQ Chat. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const htmlFAQ = {
+      "what is html": "HTML stands for HyperText Markup Language. It is the standard language for creating webpages.",
+      "what is a div element": "The 'div' element is used to define a division or section in an HTML document.",
+      "what is a semantic element": "Semantic HTML elements clearly describe their meaning. Examples include 'header', 'article', 'footer', etc.",
+      "what is the purpose of the head element": "The 'head' element contains metadata about the webpage, such as the title, link to stylesheets, and scripts.",
+      "what is a meta element": "The 'meta' element provides metadata about the HTML document like the character encoding or description for SEO.",
+      "what is seo": "SEO stands for Search Engine Optimization.",
+      "what is the a element used for": "The 'a' element is used to create hyperlinks to navigate between pages or resources.",
+      "what is the img element": "The 'img' element is used to embed images in a webpage.",
+      "what is the form element": "The 'form' element is used to create an interactive form for collecting user input.",
+      "what is the ul element": "The 'ul' element is used to create an unordered list in HTML.",
+      "what is the ol element": "The 'ol' element is used to create an ordered list in HTML.",
+      "what is different between order list and unorder list": "An ordered list displays items with numbers; an unordered list uses bullet points.",
+      "what is the table element": "The 'table' element is used to create a table in HTML using <tr>, <th>, and <td>.",
+      "what is the tr element": "The 'tr' element defines a row in an HTML table.",
+      "what is the th element": "The 'th' element defines a header cell in a table.",
+      "what is the td element": "The 'td' element defines a data cell in a table.",
+      "what is the br element": "The 'br' element inserts a line break.",
+      "what is the hr element": "The 'hr' element inserts a horizontal rule (line).",
+      "what is the strong element": "The 'strong' element is used to highlight important text in bold.",
+      "what is the em element": "The 'em' element emphasizes text in italics.",
+      "what is the span element": "The 'span' element is an inline container for text, useful for styling.",
+      "what is the button element": "The 'button' element defines a clickable button.",
+      "what is the input element": "The 'input' element allows user input in forms.",
+      "what is the select element": "The 'select' element creates a dropdown list.",
+      "what is the option element": "The 'option' element defines individual options inside a <select> dropdown.",
+      "what is the iframe element": "The 'iframe' element embeds another document within the page.",
+      "what is the audio element": "The 'audio' element embeds audio content.",
+      "what is the video element": "The 'video' element embeds video content.",
+      "what is the canvas element": "The 'canvas' element is used to draw graphics with JavaScript.",
+      "what is the nav element": "The 'nav' element defines navigation links.",
+      "what is the header element": "The 'header' element defines a page or section header.",
+      "what is the footer element": "The 'footer' element defines a page or section footer.",
+      "how many heading in html": "HTML supports six heading tags: <h1> to <h6>.",
+      "which is the largest heading": "<h1> is the largest heading.",
+      "which is the smallast heading": "<h6> is the smallest heading.",
+      "what is css": "CSS stands for Cascading Style Sheets. It is used to style HTML content.",
+      "what is CSS": "CSS stands for Cascading Style Sheets. It is used to style HTML elements.",
+      "what are the types of CSS": "There are three types: Inline, Internal, and External CSS.",
+      "what is the Box Model in CSS": "The CSS Box Model includes margins, borders, padding, and the content itself.",
+      "what is the difference between class and id in CSS": "An ID is unique and used once, while a class can be reused for multiple elements.",
+      "how do you apply a background color in CSS": "Using the 'background-color' property, e.g., background-color: red;",
+      "what is specificity in CSS": "Specificity determines which CSS rule is applied by the browser.",
+      "what is important in CSS": "It overrides any other declarations, even inline styles.",
+      "what is the z-index in CSS": "It controls the stack order of elements along the z-axis.",
+      "how do you center a div": "Use flexbox: display: flex; justify-content: center; align-items: center;",
+      "what is the difference between relative and absolute positioning": "Relative is positioned from its normal spot; absolute is positioned from the nearest positioned ancestor.",
+      "what is a pseudo-class in CSS": "It defines a special state of an element, e.g., :hover, :focus.",
+      "what is a pseudo-element in CSS": "It targets a part of an element, like ::before or ::after.",
+      "what are media queries in CSS": "Media queries apply styles depending on device characteristics like width or orientation.",
+      "what is flexbox": "Flexbox is a layout model for arranging items in a row or column.",
+      "what is grid in CSS": "CSS Grid is a layout system based on rows and columns.",
+      "how do you hide an element in CSS": "Use display: none; or visibility: hidden;",
+      "what does display: inline-block mean": "It allows elements to sit inline but maintain block features.",
+      "what is the difference between padding and margin": "Padding is inside the elements' border, margin is outside.",
+      "what is opacity in CSS": "It sets the transparency of an element. 0 is fully transparent, 1 is opaque.",
+      "how to make a responsive design": "Using fluid grids, media queries, and flexible images.",
+      "what are rem and em in CSS": "rem is relative to the root font size; em is relative to the parent font size.",
+      "what is the default position of an element in CSS": "The default position is static.",
+      "what is overflow in CSS": "Controls content overflow: visible, hidden, scroll, or auto.",
+      "what is transition in CSS": "Transition allows property changes to happen smoothly over time.",
+      "what is transform in CSS": "Used to scale, rotate, skew, or translate elements.",
+      "what is JavaScript": "JavaScript is a scripting language used to make web pages interactive.",
+      "what is the difference between == and ===": "== compares values, === compares values and types.",
+      "what are variables in JavaScript": "Containers for storing data values, declared with var, let, or const.",
+      "what is a function": "A reusable block of code designed to perform a particular task.",
+      "what is an object in JavaScript": "A collection of key-value pairs used to store data and functionality.",
+      "what is an array in JavaScript": "A list-like object used to store multiple values.",
+      "what is a closure": "A function that retains access to its lexical scope even after the outer function has finished executing.",
+      "what is the DOM": "The Document Object Model represents the structure of a web page.",
+      "what is an event listener": "A method that waits for a specific event to occur, like a click or key press.",
+      "what is event bubbling": "An event propagates from the innermost to the outermost element.",
+      "hat is hoisting in JavaScript": "JavaScript moves declarations to the top before executing the code.",
+      "what are arrow functions": "Shorter syntax for writing functions, introduced in ES6.",
+      "what is a promise in JavaScript": "An object that represents a value that may be available now, later, or never.",
+      "what is async/await": "A syntax to write asynchronous code that looks synchronous.",
+      "what is the difference between null and undefined": "null is an assigned value; undefined means a variable has been declared but not assigned.",
+      "what is NaN": "Stands for Not-a-Number, a result of an invalid math operation.",
+      "what is the typeof operator": "Returns the data type of a variable.",
+      "what is JSON": "JavaScript Object Notation, used to store and exchange data.",
+      "how do you parse JSON in JavaScript": "Using JSON.parse() to convert a JSON string into an object.",
+      "what is localStorage": "A web storage object that stores data with no expiration date.",
+      "what is sessionStorage": "Stores data for the duration of the page session.",
+      "what is the use of setTimeout": "Executes a function after a delay.",
+      "what is the use of setInterval": "Executes a function repeatedly at a specified interval.",
+      "what are template literals": "String literals allowing embedded expressions using backticks (``).",
+      "what is destructuring in JavaScript": "A way to extract values from arrays or objects and assign them to variables."
+
+    };
+
+    function askQuestion() {
+      const input = document.getElementById("userInput")
+      const question = input.value.trim().toLowerCase();
+      if (!question) return;
+
+      const chat = document.getElementById("chat");
+      chat.innerHTML += `<p><strong>You:</strong> ${input.value}</p>`;
+
+      let answer = "Sorry, I don't have an answer to that question. Try asking about HTML tags or concepts!";
+
+      for (let key in htmlFAQ) {
+        if (question.includes(key)) {
+          answer = htmlFAQ[key];
+          break;
+        }
+      }
+
+      chat.innerHTML += `<p><strong>AI:</strong> ${answer}</p>`;
+      input.value = "";
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    const pastelColors = ["#fdf6e3", "#e0f7fa", "#f1f8e9", "#fce4ec", "#fff9c4", "#e3f2fd"];
+    function changecolor() {
+      const random = Math.floor(Math.random() * pastelColors.length);
+      document.body.style.backgroundColor = pastelColors[random];
+    }
+    setInterval(changecolor, 6000);
+  </script>
+
+</body>
+
+</html>
